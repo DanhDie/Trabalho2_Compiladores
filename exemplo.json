@@ -1,0 +1,60 @@
+{
+  "agentCode": {
+    "ag1": "bob",
+    "beliefs": [
+      "estaChovendo",
+      "naotenhoGuardaChuva",
+      "tenhoProva"
+    ],
+    "goal": "comprarGuardaChuva",
+    "plans": {
+      "p1": {
+        "trigger": "comprarGuardaChuva",
+        "ctx": "estaChovendo",
+        "body": [
+          "A_sair para comprar guardachuva",
+          "A_procurar loja",
+          "A_comprar guardachuva",
+          "G_estudar"
+        ]
+      },
+      "p2": {
+        "trigger": "estudar",
+        "ctx": "tenhoProva",
+        "body": [
+          "M_[ag2, \"B_convitedoBob\", \"ch1\"]",
+          "A_estudar na biblioteca"
+        ]
+      }
+    },
+
+    "ag2": "alice",
+    "beliefs": [
+      "estaChovendo",
+      "tenhoGuardaChuva",
+      "tenhoProva"
+    ],
+    "goal": "",
+    "plans": {
+      "p1": {
+        "trigger": "convitedoBob",
+        "ctx": "estaChovendo",
+        "body": [
+          "A_posso estudar",
+          "B_tenhoGuardaChuva",
+          "G_estudarNaBiblioteca"
+        ]
+      },
+      "p2": {
+        "trigger": "estudarNaBiblioteca",
+        "ctx": "tenhoProva",
+        "body": [
+          "A_escolher caminho",
+          "A_usar guardachuva",
+          "A_ir para biblioteca",
+          "A_estudar!"
+        ]
+      }
+    }
+  }
+}
