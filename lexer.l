@@ -37,7 +37,7 @@ WS       [ \t\n\r]+
 "\"ctx\""               { return KW_CTX; }
 "\"body\""              { return KW_BODY; }
 
-\"[^"]*\"  {
+\"(\\.|[^"\\])*\"  {
     yylval.sval = strip_quotes(yytext);
     return STRING;
 }
